@@ -30,6 +30,8 @@ public class PlpPseudoInstructionsPerformer {
     private void populatePseudoInstructionsMap() {
         NopPseudoInstructionProcessor nopPseudoInstructionProcessor = new NopPseudoInstructionProcessor(addressManager);
         pseudoInstructionsMap.put("nop", nopPseudoInstructionProcessor::getActualInstructions);
+        MovePseudoInstructionProcessor moveProcessor = new MovePseudoInstructionProcessor(addressManager);
+        pseudoInstructionsMap.put("move", moveProcessor::getActualInstructions);
     }
 
     /**
